@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to do list</title>
+    <!-- Font Awesome 아이콘 라이브러리: + 버튼, X 버튼 등의 아이콘 사용 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- 외부 CSS 파일 연결: 모든 스타일 정의가 포함됨 -->
+    <link rel="stylesheet" href="./styl.css">
+    <!-----구글 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+    <!-- JavaScript 파일 연결: 할 일 추가/삭제 등의 기능 구현 -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Your To Do</h1>
+
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Add new task">
+            <button class="add-btn"><i class="fas fa-plus"></i></button>
+        </div>
+
+        <div class="task-list">
+            <div class="task-item">
+                <input type="checkbox" id="task1" checked>
+                <label for="task1">This is an example of task #1</label>
+                <button class="edit-btn"><i class="fas fa-pen"></i></button>
+                <button class="delete-btn"><i class="fas fa-xmark"></i></button>
+            </div>
+            
+        </div>
+        <div class="footer">
+            <p class="remaining">Your remaining to do: 3</p>
+            <p class="quote">"열심히 해라"</p>
+        </div>
+    </div>
+    </div>
+
+</body>
+</html>

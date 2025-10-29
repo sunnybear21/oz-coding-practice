@@ -1,0 +1,242 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+}
+
+body{
+    background-color: #f5f5f5;
+    padding: 40px 20px;
+}
+
+
+.container{
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 40px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5%;
+}
+
+h1{
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.add-task{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#taskInput{
+    flex: 1;
+    padding: 8px 0px 8px 0px;
+    border: none;
+    border-bottom: 2px solid #e0e0e0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    transition: border-bottom-color 0.3s;
+}
+
+#taskInput::placeholder {
+    color: #bbb;
+}
+
+/* 입력창 포커스 시 (클릭했을 때) */
+#taskInput:focus {
+    /* 밑줄 색을 더 진하게 변경하여 포커스 상태를 시각적으로 표시 */
+    border-bottom-color: #5a5a5a;
+}
+
+.add-btn {
+    width: 45px;
+    height: 45px;
+    background-color: #5a5a5a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 버튼에 마우스를 올렸을 때 */
+.add-btn:hover {
+    /* 배경을 더 어둡게 변경 (호버 효과) */
+    background-color: #404040;
+}
+
+.task-list {
+    /* 세로 방향 flexbox: 할 일 항목들을 위에서 아래로 쌓음 */
+    display: flex;
+    flex-direction: column;
+
+    /* 항목 사이 12px 간격 */
+    gap: 12px;
+
+    /* 아래 여백: footer와의 간격 */
+    margin-bottom: 30px;
+    /* background-color: aqua; */
+}
+
+.task-item{
+    display: flex;
+    align-items: center;
+    padding: 15px 18px;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    transition: box-shadow 0.3s;
+}
+
+/* 할 일 항목에 마우스를 올렸을 때 */
+.task-item:hover {
+    /* 은은한 그림자로 항목이 살짝 떠오르는 효과 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.task-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+    cursor: pointer;
+    accent-color: #5a5a5a; 
+    /* 체크박스 체크 색상을 어두운 회색으로 변경 */
+}
+
+.task-item label {
+    flex: 1;
+    font-size: 15px;
+    color: #666;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ===== 완료된 할 일 스타일 ===== */
+/* input이 체크되면 바로 다음의 label에 적용 (+ 인접 형제 선택자) */
+.task-item input[type="checkbox"]:checked + label {
+    /* 텍스트를 더 연하게 */
+    color: #999;
+
+    /* 취소선 표시: 완료된 할 일임을 시각적으로 표현 */
+    text-decoration: line-through;
+}
+
+.edit-btn{
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+      /* 색상과 크기 변화에 애니메이션 적용 */
+    transition: color 0.3s, transform 0.2s;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* 수정 버튼에 마우스를 올렸을 때 */
+.edit-btn:hover {
+    /* 파란색으로 변경: 수정 동작임을 강조 */
+    color: #4a90e2;
+
+    /* 1.1배 확대: 클릭하기 쉽고 눈에 띄게 */
+    transform: scale(1.1);
+}
+
+.delete-btn{
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    color: #bbb;
+    font-size: 13px;
+    cursor: pointer;
+      /* 색상과 크기 변화에 애니메이션 적용 */
+    transition: color 0.3s, transform 0.2s;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== 편집 입력창 ===== */
+.edit-input {
+    /* 남은 공간을 모두 차지 */
+    flex: 1;
+
+    /* 내부 여백 */
+    padding: 8px 12px;
+
+    /* 연한 파란색 테두리 */
+    border: 2px solid #4a90e2;
+
+    /* 모서리 둥글게 */
+    border-radius: 6px;
+
+    /* 글자 크기 */
+    font-size: 15px;
+
+    /* 텍스트 색상 */
+    color: #333;
+
+    /* 포커스 시 기본 테두리 제거 */
+    outline: none;
+
+    /* 글꼴 상속 */
+    font-family: inherit;
+}
+
+/* ===== 하단 정보 영역 ===== */
+.footer {
+    /* 상단에 연한 회색 구분선 */
+    border-top: 1px solid #f0f0f0;
+
+    /* 위쪽 여백: 구분선과 텍스트 사이 간격 */
+    padding-top: 20px;
+}
+
+/* ===== 남은 할 일 개수 텍스트 ===== */
+.remaining {
+    /* 작은 글자 크기 */
+    font-size: 13px;
+
+    /* 회색 텍스트 */
+    color: #666;
+
+    /* 중간 굵기 */
+    font-weight: 500;
+
+    /* 아래 여백: 명언과의 간격 */
+    margin-bottom: 12px;
+}
+
+/* ===== 동기부여 명언 텍스트 ===== */
+.quote {
+    /* 작은 글자 크기 */
+    font-size: 13px;
+
+    /* 연한 회색: 부가 정보임을 표현 */
+    color: #aaa;
+
+    /* 이탤릭체: 명언임을 강조 */
+    font-style: italic;
+
+    /* 줄 간격: 여러 줄일 때 읽기 편하게 */
+    line-height: 1.5;
+}
